@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitrine de Beleza Exclusiva</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #d49a9f;       /* Rose sofisticado */
+            --primary-light: #fdf8f8; /* Fundo off-white rosado */
+            --text-dark: #2c2c2c;     /* Chumbo para textos */
+            --text-light: #888888;    /* Cinza claro para subtítulos */
+            --white: #ffffff;
+            --accent: #e8c8cb;
+            --transition: 0.6s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--white); }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+
+        /* --- WhatsApp Float --- */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+            z-index: 999;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+        .whatsapp-btn:hover { transform: scale(1.1); }
+
+        /* --- Header / Hero (Immersive Editorial) --- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.4), rgba(255,255,255,0.9));
+        }
+
+        .hero-card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 60px 50px;
+            text-align: center;
+            max-width: 650px;
+            border-radius: 2px;
+            border: 1px solid rgba(255,255,255,0.8);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.05);
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 25px;
+            border: 3px solid var(--white);
+            box-shadow: 0 10px 20px rgba(212, 154, 159, 0.3);
+        }
+
+        .hero-card .tagline {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: block;
+            font-weight: 600;
+        }
+
+        .hero-card h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            font-style: italic;
+        }
+
+        .hero-card p {
+            color: var(--text-light);
+            font-size: 1.05rem;
+            margin-bottom: 35px;
+            font-weight: 300;
+        }
+
+        .btn-editorial {
+            display: inline-block;
+            padding: 16px 40px;
+            background-color: var(--text-dark);
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: var(--transition);
+            border: 1px solid var(--text-dark);
+        }
+
+        .btn-editorial:hover {
+            background-color: transparent;
+            color: var(--text-dark);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            color: var(--text-dark);
+            font-size: 1.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-15px) translateX(-50%); }
+            60% { transform: translateY(-7px) translateX(-50%); }
+        }
+
+        /* --- Editorial Layout (Zigue-Zague) --- */
+        .editorial-section {
+            padding: 120px 0;
+            background-color: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        .brand-block {
+            display: flex;
+            align-items: center;
+            min-height: 80vh;
+            margin-bottom: 0;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        .brand-block.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .brand-block.reverse {
+            flex-direction: row-reverse;
+            background-color: var(--primary-light);
+        }
+
+        .brand-image {
+            flex: 1;
+            height: 80vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .brand-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 2s ease;
+        }
+
+        .brand-block:hover .brand-image img {
+            transform: scale(1.05);
+        }
+
+        .brand-text {
+            flex: 1;
+            padding: 80px 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brand-text span {
+            color: var(--primary);
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .brand-text h3 {
+            font-size: 4rem;
+            line-height: 1;
+            margin-bottom: 30px;
+            color: var(--text-dark);
+        }
+
+        .brand-text p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+            max-width: 450px;
+        }
+
+        .btn-link {
+            display: inline-block;
+            align-self: flex-start;
+            padding-bottom: 5px;
+            border-bottom: 1px solid var(--text-dark);
+            color: var(--text-dark);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .btn-link:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* --- CLUBE VIP SECTION (FIXED & ELEGANT) --- */
+        .vip-club {
+            padding: 120px 20px;
+            background-color: var(--primary-light);
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .vip-container {
+            max-width: 600px;
+            width: 100%;
+            background-color: var(--white);
+            padding: 60px 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.04);
+            border-radius: 4px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+            text-align: center; /* Ensures text is centered */
+        }
+
+        .vip-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .vip-icon {
+            font-size: 3rem;
+            color: var(--primary); /* Rose gold elegante, sem verde gritalhão */
+            margin-bottom: 20px;
+        }
+
+        .vip-club h2 {
+            font-size: 2.5rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        .vip-club p {
+            color: var(--text-light);
+            font-size: 1.05rem;
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+
+        .btn-vip {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--text-dark);
+            color: var(--white);
+            padding: 16px 40px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: var(--transition);
+            border: 1px solid var(--text-dark);
+        }
+
+        .btn-vip i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .btn-vip:hover {
+            background-color: transparent;
+            color: var(--text-dark);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .footer-content h2 {
+            font-size: 2.5rem;
+            font-style: italic;
+            margin-bottom: 30px;
+            color: var(--accent);
+        }
+
+        .social-footer {
+            margin-bottom: 40px;
+        }
+
+        .social-footer a {
+            color: var(--white);
+            font-size: 1.2rem;
+            margin: 0 15px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .social-footer a:hover {
+            color: var(--primary);
+        }
+
+        .credits {
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.4);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 900px) {
+            .brand-block, .brand-block.reverse { flex-direction: column; height: auto; }
+            .brand-image { height: 60vh; width: 100%; }
+            .brand-text { padding: 60px 8%; text-align: center; align-items: center; }
+            .btn-link { align-self: center; }
+            .hero-card h1 { font-size: 2.5rem; }
+            .brand-text h3 { font-size: 2.8rem; }
+            .vip-club h2 { font-size: 2rem; }
+            .vip-container { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="https://wa.me/5549999999999" class="whatsapp-btn" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+
+    <!-- HERO IMMERSIVE -->
+    <section class="hero">
+        <div class="hero-card">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=400" alt="Consultora" class="profile-pic">
+            <span class="tagline">Beleza & Sofisticação</span>
+            <h1>Rosa Oliveira</h1>
+            <p>Sua consultoria especializada. Encontre as linhas mais exclusivas de cuidados e maquiagem das maiores marcas do Brasil em um só lugar.</p>
+            <a href="#marcas" class="btn-editorial">Explorar Coleções</a>
+        </div>
+        <i class="fa-solid fa-chevron-down scroll-indicator"></i>
+    </section>
+
+    <!-- EDITORIAL BRAND SHOWCASE -->
+    <section id="marcas" class="editorial-section">
+        
+        <div class="section-header">
+            <p>O melhor para você</p>
+            <h2>Boutique de Marcas</h2>
+        </div>
+
+        <!-- Mary Kay -->
+        <div class="brand-block">
+            <div class="brand-image">
+                <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=1200" alt="Mary Kay Skincare">
+            </div>
+            <div class="brand-text">
+                <span>Alta Performance</span>
+                <h3>Mary Kay</h3>
+                <p>Descubra o poder da linha TimeWise. Tratamentos anti-idade revolucionários e maquiagens desenvolvidas para realçar sua beleza natural com acabamento impecável.</p>
+                <a href="#link-mk" class="btn-link">Acessar Loja Oficial</a>
+            </div>
+        </div>
+
+        <!-- Natura -->
+        <div class="brand-block reverse">
+            <div class="brand-image">
+                <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&q=80&w=1200" alt="Natura Botânica">
+            </div>
+            <div class="brand-text">
+                <span>Essência do Brasil</span>
+                <h3>Natura</h3>
+                <p>O poder da biodiversidade amazônica. Sinta o frescor e a hidratação profunda de produtos veganos e sustentáveis que cuidam de você e do planeta.</p>
+                <a href="#link-natura" class="btn-link">Acessar Loja Oficial</a>
+            </div>
+        </div>
+
+        <!-- O Boticário -->
+        <div class="brand-block">
+            <div class="brand-image">
+                <img src="https://images.unsplash.com/photo-1595532585252-fbfb4c2e646f?auto=format&fit=crop&q=80&w=1200" alt="O Boticário Perfumaria">
+            </div>
+            <div class="brand-text">
+                <span>Perfumaria Fina</span>
+                <h3>O Boticário</h3>
+                <p>Fragrâncias que marcam momentos inesquecíveis. Explore as linhas icônicas como Lily, Malbec e Elysée, criadas para despertar as melhores emoções.</p>
+                <a href="#link-boticario" class="btn-link">Acessar Loja Oficial</a>
+            </div>
+        </div>
+
+        <!-- Eudora -->
+        <div class="brand-block reverse">
+            <div class="brand-image">
+                <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&q=80&w=1200" alt="Eudora Make">
+            </div>
+            <div class="brand-text">
+                <span>Sofisticação</span>
+                <h3>Eudora</h3>
+                <p>Maquiagens com cores intensas e tratamentos capilares dignos de salão com a tecnologia exclusiva da linha Siàge. Sinta o poder de se transformar.</p>
+                <a href="#link-eudora" class="btn-link">Acessar Loja Oficial</a>
+            </div>
+        </div>
+
+        <!-- Avon -->
+        <div class="brand-block">
+            <div class="brand-image">
+                <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&q=80&w=1200" alt="Avon Renew">
+            </div>
+            <div class="brand-text">
+                <span>Inovação Acessível</span>
+                <h3>Avon</h3>
+                <p>A união perfeita entre tecnologia e acessibilidade. Descubra a potência do skincare com a linha Renew e as cores vibrantes que acompanham sua rotina.</p>
+                <a href="#link-avon" class="btn-link">Acessar Loja Oficial</a>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- CLUBE VIP SECTION -->
+    <section class="vip-club">
+        <div class="vip-container"> <!-- Removido a classe brand-block que quebrava o layout -->
+            <div class="vip-icon"><i class="fa-brands fa-whatsapp"></i></div>
+            <h2>Clube VIP de Vantagens</h2>
+            <p>Quer receber promoções exclusivas, descontos em primeira mão e dicas de beleza semanais? Faça parte do meu grupo VIP no WhatsApp antes que as vagas acabem.</p>
+            <a href="https://chat.whatsapp.com/seu-link-aqui" class="btn-vip" target="_blank"><i class="fa-brands fa-whatsapp"></i> Entrar no Grupo VIP</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <h2>Rosa Oliveira</h2>
+            <p style="margin-bottom: 30px; color: rgba(255,255,255,0.7);">Sua beleza, nossa prioridade.</p>
+            
+            <div class="social-footer">
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+            
+            <div class="credits">
+                Design Editorial criado como Portfólio Fictício por MLee Digital &copy; 2026
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Animation Observer for Editorial Layout and VIP Section
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observa as marcas e também o container do VIP separadamente para evitar conflito de CSS
+        document.querySelectorAll('.brand-block, .vip-container').forEach(block => {
+            observer.observe(block);
+        });
+    </script>
+</body>
+</html>
